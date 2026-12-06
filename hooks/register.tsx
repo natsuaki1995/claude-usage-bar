@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 // 贴在输入框上沿、居中的一行用量（桌面端 Code 页）：
-//   本会话 输入 12.3k · 输出 4.1k · 缓存命中 87% · 上下文 31% · 5h额度 23%
+//   输入 12.3k · 输出 4.1k · 缓存命中 87% · 上下文 31% · 5h额度 23%
 // 试过的其他位置：$.ui.status（前面强制带插件名）、提示行 PromptHint（离输入框远）、
 // AbovePrompt（桌面端会画一块去不掉的底色卡片）。
 
@@ -44,7 +44,7 @@ async function refresh($: EngineInterface) {
   const t = await readTotals($)
   const usage = await $.session.usage()
   const parts = [
-    `本会话 输入 ${fmt(t.input + t.cacheRead + t.cacheWrite)}`,
+    `输入 ${fmt(t.input + t.cacheRead + t.cacheWrite)}`,
     `输出 ${fmt(t.output)}`,
     `缓存命中 ${hitRate(t)}`,
   ]
