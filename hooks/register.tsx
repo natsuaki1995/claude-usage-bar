@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 // 贴在输入框上沿、居中的一行用量（桌面端 Code 页）：
-//   输入 12.3k · 输出 4.1k · 缓存命中 87% · 上下文 31% · 5h额度 23%
+//   输入 12.3k · 输出 4.1k · 缓存命中 87% · 上下文 31% · 5h额度 23% · 周额度 9%
 // 试过的其他位置：$.ui.status（前面强制带插件名）、提示行 PromptHint（离输入框远）、
 // AbovePrompt（桌面端会画一块去不掉的底色卡片）。
 
@@ -51,6 +51,8 @@ async function refresh($: EngineInterface) {
   if (usage.context.percent !== undefined) parts.push(`上下文 ${usage.context.percent}%`)
   const fiveHour = usage.rateLimits.find(r => r.kind === 'five_hour')
   if (fiveHour) parts.push(`5h额度 ${fiveHour.percentUsed}%`)
+  const week = usage.rateLimits.find(r => r.kind === 'seven_day')
+  if (week) parts.push(`周额度 ${week.percentUsed}%`)
   const text = parts.join(' · ')
   await update($, line, () => text)
 }
@@ -94,14 +96,22 @@ export const register: Register = on => {
   })
 
   // 输入框旁边的格子（BesidePrompt）：格子宽 0 不占地方，里面放一个悬浮框，
-  // 贴在输入框正上方、横跨整个对话区并居中，没有底色，看起来跟输入框连在一起
+  // 贴在输入框正上方、横跨对话区并居中，没有底色，看起来跟输入框连在一起。
+  // 格子在输入框右沿。桌面端给的可悬浮区域是对话区两侧各内缩约 4 格，
+  // floatColumns 是它的宽度，maxColumns 是输入框右沿到它右沿的距离：
+  //  - 窗口宽（maxColumns > 0）：右边推出 maxColumns，悬浮框正好盖住整个区域，
+  //    再补半格，抵消两个数取整时丢的零头（实测平均偏左约半格）
+  //  - 窗口窄（maxColumns = 0）：输入框反而伸出区域右沿约 1.6 格，
+  //    悬浮框贴着输入框右沿会整体偏右，往左收回这么多
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const text = await read($, line)
     if (!text) return next(e)
     const { Box, Text } = $.ui.resolve(e)
+    const { floatColumns, maxColumns } = e.props
+    const right = maxColumns > 0 ? -(maxColumns + 0.5) : 1.6
     return (
       <Box width={0}>
-        <Box position="absolute" anchor="above" bottom={0} right={0} width={e.props.floatColumns} justifyContent="center">
+        <Box position="absolute" anchor="above" bottom={0} right={right} width={floatColumns} justifyContent="center">
           <Text dimColor wrap="truncate-end">{text}</Text>
         </Box>
       </Box>

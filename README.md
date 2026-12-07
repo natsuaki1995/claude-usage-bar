@@ -3,15 +3,15 @@
 在 Claude 桌面端 Code 页的输入框上沿，居中常驻一行灰色的用量信息，没有底色，跟输入框融在一起：
 
 ```
-输入 5.6M · 输出 12.6k · 缓存命中 100% · 上下文 21% · 5h额度 17%
+输入 5.6M · 输出 12.6k · 缓存命中 100% · 上下文 21% · 5h额度 17% · 周额度 9%
 ```
 
 - **输入 / 输出**：本会话累计的 token（输入含缓存读取和缓存写入），主循环和子代理的每次模型请求都算，请求一结束就更新。
 - **缓存命中**：缓存读取 ÷ 全部输入。
 - **上下文**：当前上下文窗口占用。
-- **5h额度**：5 小时额度已用百分比（接口有数据时才显示）。
+- **5h额度 / 周额度**：5 小时、7 天额度已用百分比（接口有数据时才显示）。
 
-A Claude Code mod that shows this session's token usage, cache hit rate, context usage and 5-hour limit as one dim, centered line on the top edge of the message box in the Claude desktop app's Code tab.
+A Claude Code mod that shows this session's token usage, cache hit rate, context usage, and 5-hour and weekly limits as one dim, centered line on the top edge of the message box in the Claude desktop app's Code tab.
 
 ## 安装 / Install
 

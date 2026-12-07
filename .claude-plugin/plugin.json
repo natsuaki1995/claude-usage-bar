@@ -1,7 +1,7 @@
 {
   "name": "usage",
-  "version": "0.5.1",
-  "description": "输入框上沿常驻一行用量：本会话输入/输出 token、缓存命中率、上下文占用、5h 额度",
+  "version": "0.5.2",
+  "description": "输入框上沿常驻一行用量：本会话输入/输出 token、缓存命中率、上下文占用、5h / 周额度",
   "author": { "name": "natsuaki1995" },
   "license": "MIT",
   "homepage": "https://github.com/natsuaki1995/claude-usage-bar",
